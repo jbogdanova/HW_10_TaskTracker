@@ -47,4 +47,40 @@ public class TaskTracker {
             System.out.println("Задача не найдена");
         }
     }
+
+    // Пометить задачу как сделанную (по имени)
+    public void completeTaskByName(String title) {
+        boolean isFound = false;
+
+        for (int i = 0; i < tasks.size(); i++) {
+            Task currentTask = tasks.get(i);
+            if (currentTask.getTitle().equalsIgnoreCase(title.trim())) {
+                currentTask.markAsCompleted();
+                System.out.println("Задача \"" + title + "\" отмечена как выполненная.");
+                isFound = true;
+                break;
+            }
+        }
+
+        if (!isFound) {
+            System.out.println("Не удалось выполнить: задача \"" + title + "\" не найдена");
+        }
+    }
+
+    // Вывести статистику по задачам
+    public void printStatistics() {
+        int total = tasks.size();
+        int completedCount = 0;
+
+        for (int i = 0; i < tasks.size(); i++) {
+            Task currentTask = tasks.get(i);
+            if (currentTask.isCompleted()) {
+                completedCount++;
+            }
+        }
+
+        int openCount = total - completedCount;
+
+        System.out.println("Всего задач: " + total + " Выполнено: " + completedCount + " Открыто: " + openCount);
+    }
 }
